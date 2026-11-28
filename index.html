@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>JMoney</title>
 
   <!-- iPhone 主畫面圖示 -->
@@ -18,14 +17,69 @@
   <link rel="icon" type="image/png"
         href="https://i.meee.com.tw/QgiOPlo.png">
 
-  <!-- 自動進入 JMoney -->
-  <script>
-    window.location.href =
-      "https://script.google.com/macros/s/AKfycbwZIX2GlPKLuBs1bgsvpsmyI6Ny6bw75Wv7LM-C4EluSxNoVODT5yCxNmz5Jkc2d8go1g/exec";
-  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff9ed;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+    }
+
+    img {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      object-fit: cover;
+    }
+
+    h1 {
+      color: #bd8310;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 14px 32px;
+      background: #e9ad32;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+  </style>
 </head>
 
 <body>
-  <p>正在開啟 JMoney...</p>
+  <div class="container">
+    <img src="https://i.meee.com.tw/QgiOPlo.png" alt="JMoney">
+    <h1>JMoney</h1>
+    <p>個人記帳管理</p>
+    <a href="https://script.google.com/macros/s/AKfycbwZIX2GlPKLuBs1bgsvpsmyI6Ny6bw75Wv7LM-C4EluSxNoVODT5yCxNmz5Jkc2d8go1g/exec">
+      開啟 JMoney
+    </a>
+  </div>
+
+  <script>
+    const GAS_URL =
+      "https://script.google.com/macros/s/AKfycbwZIX2GlPKLuBs1bgsvpsmyI6Ny6bw75Wv7LM-C4EluSxNoVODT5yCxNmz5Jkc2d8go1g/exec";
+
+    // 每個瀏覽工作階段只自動跳轉一次
+    if (!sessionStorage.getItem("jmoney_redirected")) {
+      sessionStorage.setItem("jmoney_redirected", "yes");
+
+      // 稍微延遲，讓瀏覽器有機會載入主畫面圖示
+      setTimeout(() => {
+        window.location.href = GAS_URL;
+      }, 1200);
+    }
+  </script>
 </body>
 </html>
